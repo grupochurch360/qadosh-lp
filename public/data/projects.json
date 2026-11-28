@@ -1,10 +1,10 @@
 [
   {
-    "name": "Imersão Escola de Fogo",
-    "service": "Landing Page",
-    "slug": "imersao-escoladefogo",
-    "url": "https://imersao.escoladefogo.net/",
-    "cover": "/assets/cases/imersao-escoladefogo.png"
+    "name": "Escola de Fogo",
+    "service": "Plataforma & Site",
+    "slug": "escoladefogo",
+    "url": "https://escoladefogo.com/",
+    "cover": "/assets/cases/escoladefogo.png"
   },
   {
     "name": "Belezafy",
@@ -42,10 +42,10 @@
     "cover": "/assets/cases/stillo-papelaria.png"
   },
   {
-    "name": "Escola de Fogo",
-    "service": "Plataforma & Site",
-    "slug": "escoladefogo",
-    "url": "https://escoladefogo.com/",
-    "cover": "/assets/cases/escoladefogo.png"
+    "name": "Imersão Escola de Fogo",
+    "service": "Landing Page",
+    "slug": "imersao-escoladefogo",
+    "url": "https://imersao.escoladefogo.net/",
+    "cover": "/assets/cases/imersao-escoladefogo.png"
   }
 ]

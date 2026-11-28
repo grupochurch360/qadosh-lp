@@ -680,6 +680,220 @@
     .mf__dots{display:none;}
   }
 
+
+/* ---------- MONITOR PREVIEW & LIVE FRAME MODAL ---------- */
+.case__thumb{
+  position:relative;
+  border-radius:14px;
+  overflow:hidden;
+  aspect-ratio:16/9.5 !important;
+  background:#090A10;
+  border:1px solid rgba(10,12,20,.09);
+}
+.case__topbar{
+  position:absolute;
+  top:0;left:0;right:0;
+  height:20px;
+  background:linear-gradient(180deg, rgba(8,9,14,.85) 0%, rgba(8,9,14,.2) 80%, transparent 100%);
+  display:flex;
+  align-items:center;
+  gap:5px;
+  padding-left:10px;
+  z-index:2;
+  pointer-events:none;
+}
+.case__dot{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:rgba(255,255,255,.35);
+}
+.case__thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:top center !important;
+  transition:transform .8s cubic-bezier(.16,1,.3,1);
+  display:block;
+}
+.case:hover .case__thumb img{
+  transform:scale(1.03);
+}
+
+.frame-modal{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:1.5rem;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .35s cubic-bezier(.22,.61,.36,1);
+}
+.frame-modal.is-open{
+  opacity:1;
+  pointer-events:auto;
+}
+.frame-modal__backdrop{
+  position:absolute;
+  inset:0;
+  background:rgba(4,5,13,.88);
+  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);
+}
+.frame-modal__dialog{
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:1180px;
+  height:86vh;
+  max-height:840px;
+  background:#0C0D14;
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:20px;
+  box-shadow:0 40px 100px -20px rgba(0,0,0,.85), 0 0 0 1px rgba(132,43,219,.35);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  transform:scale(.96) translateY(12px);
+  transition:transform .35s cubic-bezier(.16,1,.3,1);
+}
+.frame-modal.is-open .frame-modal__dialog{
+  transform:scale(1) translateY(0);
+}
+.frame-modal__bar{
+  height:48px;
+  background:#12131C;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 1.25rem;
+  gap:1rem;
+}
+.frame-modal__dots{
+  display:flex;
+  gap:7px;
+  align-items:center;
+}
+.frame-modal__dots .f-dot{
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  cursor:pointer;
+  transition:opacity .2s;
+}
+.frame-modal__dots .f-dot:hover{opacity:.8}
+.f-dot--red{background:#FF5F56}
+.f-dot--yellow{background:#FFBD2E}
+.f-dot--green{background:#27C93F}
+
+.frame-modal__address{
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+  background:rgba(0,0,0,.45);
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:8px;
+  padding:.35rem 1rem;
+  font-size:.82rem;
+  color:#A0A2B0;
+  max-width:480px;
+  width:100%;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.frame-modal__address svg{color:#842BDB;flex-shrink:0}
+.frame-modal__actions{
+  display:flex;
+  align-items:center;
+  gap:.75rem;
+}
+.frame-modal__btn{
+  display:inline-flex;
+  align-items:center;
+  gap:.45rem;
+  font-size:.78rem;
+  font-weight:500;
+  color:#fff;
+  background:rgba(132,43,219,.2);
+  border:1px solid rgba(132,43,219,.4);
+  padding:.35rem .75rem;
+  border-radius:6px;
+  transition:all .2s;
+}
+.frame-modal__btn:hover{
+  background:#842BDB;
+  color:#fff;
+}
+.frame-modal__close{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:#8A8B94;
+  background:rgba(255,255,255,.06);
+  border:0;
+  cursor:pointer;
+  transition:all .2s;
+}
+.frame-modal__close:hover{
+  color:#fff;
+  background:rgba(255,255,255,.16);
+}
+.frame-modal__body{
+  position:relative;
+  flex:1;
+  width:100%;
+  height:calc(100% - 48px);
+  background:#fff;
+}
+.frame-modal__loader{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:1rem;
+  background:#090A10;
+  color:#A0A2B0;
+  font-size:.9rem;
+  z-index:1;
+  transition:opacity .3s;
+}
+.frame-modal__loader.is-hidden{
+  opacity:0;
+  pointer-events:none;
+}
+.frame-modal__spinner{
+  width:36px;
+  height:36px;
+  border:3px solid rgba(132,43,219,.2);
+  border-top-color:#842BDB;
+  border-radius:50%;
+  animation:spinFrame .8s linear infinite;
+}
+@keyframes spinFrame{
+  to{transform:rotate(360deg)}
+}
+.frame-modal__body iframe{
+  width:100%;
+  height:100%;
+  border:0;
+  display:block;
+}
+@media (max-width:640px){
+  .frame-modal{padding:.75rem}
+  .frame-modal__dialog{height:92vh;border-radius:14px}
+  .frame-modal__bar{padding:0 .75rem}
+  .frame-modal__address{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -910,99 +1124,10 @@
         </div>
 
         <div class="cases__grid reveal" data-stagger>
-        <!-- Imersão Escola de Fogo -->
-        <a href="https://imersao.escoladefogo.net/" target="_blank" rel="noopener" class="case">
-          <div class="case__thumb">
-            <img src="/assets/cases/imersao-escoladefogo.png" alt="Imersão Escola de Fogo" loading="lazy">
-          </div>
-          <div class="case__body">
-            <div>
-              <span class="case__tags">Landing Page</span>
-              <h3 class="case__title">Imersão Escola de Fogo</h3>
-            </div>
-            <span class="case__go" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-            </span>
-          </div>
-        </a>
-        <!-- Belezafy -->
-        <a href="https://belezafy.com.br/" target="_blank" rel="noopener" class="case">
-          <div class="case__thumb">
-            <img src="/assets/cases/belezafy.png" alt="Belezafy" loading="lazy">
-          </div>
-          <div class="case__body">
-            <div>
-              <span class="case__tags">SaaS & Gestão</span>
-              <h3 class="case__title">Belezafy</h3>
-            </div>
-            <span class="case__go" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-            </span>
-          </div>
-        </a>
-        <!-- Church 360 Kids -->
-        <a href="https://appchurch360.online/" target="_blank" rel="noopener" class="case">
-          <div class="case__thumb">
-            <img src="/assets/cases/church360.png" alt="Church 360 Kids" loading="lazy">
-          </div>
-          <div class="case__body">
-            <div>
-              <span class="case__tags">Aplicativo & Sistema</span>
-              <h3 class="case__title">Church 360 Kids</h3>
-            </div>
-            <span class="case__go" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-            </span>
-          </div>
-        </a>
-        <!-- Teo Consultoria -->
-        <a href="https://www.teoconsultoria.com.br/" target="_blank" rel="noopener" class="case">
-          <div class="case__thumb">
-            <img src="/assets/cases/teo-consultoria.png" alt="Teo Consultoria" loading="lazy">
-          </div>
-          <div class="case__body">
-            <div>
-              <span class="case__tags">Site Institucional</span>
-              <h3 class="case__title">Teo Consultoria</h3>
-            </div>
-            <span class="case__go" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-            </span>
-          </div>
-        </a>
-        <!-- MyLinks -->
-        <a href="https://lp.mylinks.my/" target="_blank" rel="noopener" class="case">
-          <div class="case__thumb">
-            <img src="/assets/cases/mylinks.png" alt="MyLinks" loading="lazy">
-          </div>
-          <div class="case__body">
-            <div>
-              <span class="case__tags">Landing Page</span>
-              <h3 class="case__title">MyLinks</h3>
-            </div>
-            <span class="case__go" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-            </span>
-          </div>
-        </a>
-        <!-- Stillo Papelaria -->
-        <a href="https://stillopapelaria.com.br/" target="_blank" rel="noopener" class="case">
-          <div class="case__thumb">
-            <img src="/assets/cases/stillo-papelaria.png" alt="Stillo Papelaria" loading="lazy">
-          </div>
-          <div class="case__body">
-            <div>
-              <span class="case__tags">E-commerce</span>
-              <h3 class="case__title">Stillo Papelaria</h3>
-            </div>
-            <span class="case__go" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-            </span>
-          </div>
-        </a>
         <!-- Escola de Fogo -->
-        <a href="https://escoladefogo.com/" target="_blank" rel="noopener" class="case">
+        <a href="https://escoladefogo.com/" data-url="https://escoladefogo.com/" data-title="Escola de Fogo" class="case">
           <div class="case__thumb">
+            <div class="case__topbar"><span class="case__dot"></span><span class="case__dot"></span><span class="case__dot"></span></div>
             <img src="/assets/cases/escoladefogo.png" alt="Escola de Fogo" loading="lazy">
           </div>
           <div class="case__body">
@@ -1010,7 +1135,103 @@
               <span class="case__tags">Plataforma & Site</span>
               <h3 class="case__title">Escola de Fogo</h3>
             </div>
-            <span class="case__go" aria-hidden="true">
+            <span class="case__go" aria-label="Abrir prévia">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </span>
+          </div>
+        </a>
+        <!-- Belezafy -->
+        <a href="https://belezafy.com.br/" data-url="https://belezafy.com.br/" data-title="Belezafy" class="case">
+          <div class="case__thumb">
+            <div class="case__topbar"><span class="case__dot"></span><span class="case__dot"></span><span class="case__dot"></span></div>
+            <img src="/assets/cases/belezafy.png" alt="Belezafy" loading="lazy">
+          </div>
+          <div class="case__body">
+            <div>
+              <span class="case__tags">SaaS & Gestão</span>
+              <h3 class="case__title">Belezafy</h3>
+            </div>
+            <span class="case__go" aria-label="Abrir prévia">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </span>
+          </div>
+        </a>
+        <!-- Church 360 Kids -->
+        <a href="https://appchurch360.online/" data-url="https://appchurch360.online/" data-title="Church 360 Kids" class="case">
+          <div class="case__thumb">
+            <div class="case__topbar"><span class="case__dot"></span><span class="case__dot"></span><span class="case__dot"></span></div>
+            <img src="/assets/cases/church360.png" alt="Church 360 Kids" loading="lazy">
+          </div>
+          <div class="case__body">
+            <div>
+              <span class="case__tags">Aplicativo & Sistema</span>
+              <h3 class="case__title">Church 360 Kids</h3>
+            </div>
+            <span class="case__go" aria-label="Abrir prévia">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </span>
+          </div>
+        </a>
+        <!-- Teo Consultoria -->
+        <a href="https://www.teoconsultoria.com.br/" data-url="https://www.teoconsultoria.com.br/" data-title="Teo Consultoria" class="case">
+          <div class="case__thumb">
+            <div class="case__topbar"><span class="case__dot"></span><span class="case__dot"></span><span class="case__dot"></span></div>
+            <img src="/assets/cases/teo-consultoria.png" alt="Teo Consultoria" loading="lazy">
+          </div>
+          <div class="case__body">
+            <div>
+              <span class="case__tags">Site Institucional</span>
+              <h3 class="case__title">Teo Consultoria</h3>
+            </div>
+            <span class="case__go" aria-label="Abrir prévia">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </span>
+          </div>
+        </a>
+        <!-- MyLinks -->
+        <a href="https://lp.mylinks.my/" data-url="https://lp.mylinks.my/" data-title="MyLinks" class="case">
+          <div class="case__thumb">
+            <div class="case__topbar"><span class="case__dot"></span><span class="case__dot"></span><span class="case__dot"></span></div>
+            <img src="/assets/cases/mylinks.png" alt="MyLinks" loading="lazy">
+          </div>
+          <div class="case__body">
+            <div>
+              <span class="case__tags">Landing Page</span>
+              <h3 class="case__title">MyLinks</h3>
+            </div>
+            <span class="case__go" aria-label="Abrir prévia">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </span>
+          </div>
+        </a>
+        <!-- Stillo Papelaria -->
+        <a href="https://stillopapelaria.com.br/" data-url="https://stillopapelaria.com.br/" data-title="Stillo Papelaria" class="case">
+          <div class="case__thumb">
+            <div class="case__topbar"><span class="case__dot"></span><span class="case__dot"></span><span class="case__dot"></span></div>
+            <img src="/assets/cases/stillo-papelaria.png" alt="Stillo Papelaria" loading="lazy">
+          </div>
+          <div class="case__body">
+            <div>
+              <span class="case__tags">E-commerce</span>
+              <h3 class="case__title">Stillo Papelaria</h3>
+            </div>
+            <span class="case__go" aria-label="Abrir prévia">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </span>
+          </div>
+        </a>
+        <!-- Imersão Escola de Fogo -->
+        <a href="https://imersao.escoladefogo.net/" data-url="https://imersao.escoladefogo.net/" data-title="Imersão Escola de Fogo" class="case">
+          <div class="case__thumb">
+            <div class="case__topbar"><span class="case__dot"></span><span class="case__dot"></span><span class="case__dot"></span></div>
+            <img src="/assets/cases/imersao-escoladefogo.png" alt="Imersão Escola de Fogo" loading="lazy">
+          </div>
+          <div class="case__body">
+            <div>
+              <span class="case__tags">Landing Page</span>
+              <h3 class="case__title">Imersão Escola de Fogo</h3>
+            </div>
+            <span class="case__go" aria-label="Abrir prévia">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
             </span>
           </div>
@@ -1496,6 +1717,99 @@
     });
   }
 
+
+  // Live Frame Modal Handler
+  var frameModal = document.getElementById('frameModal');
+  var frameIframe = document.getElementById('frameIframe');
+  var frameUrlText = document.getElementById('frameUrlText');
+  var frameOpenNewTab = document.getElementById('frameOpenNewTab');
+  var frameLoader = document.getElementById('frameLoader');
+  var frameBackdrop = document.getElementById('frameBackdrop');
+  var frameCloseBtn = document.getElementById('frameCloseBtn');
+  var frameCloseDot = document.getElementById('frameCloseDot');
+
+  function openFrameModal(url, title){
+    if(!frameModal || !frameIframe) return;
+    if(frameLoader) frameLoader.classList.remove('is-hidden');
+    if(frameUrlText) frameUrlText.textContent = url;
+    if(frameOpenNewTab) frameOpenNewTab.href = url;
+    
+    frameIframe.src = url;
+    frameModal.classList.add('is-open');
+    frameModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+
+    frameIframe.onload = function(){
+      if(frameLoader) frameLoader.classList.add('is-hidden');
+    };
+    // Fallback if iframe load doesn't trigger onload event
+    setTimeout(function(){
+      if(frameLoader) frameLoader.classList.add('is-hidden');
+    }, 2500);
+  }
+
+  function closeFrameModal(){
+    if(!frameModal || !frameIframe) return;
+    frameModal.classList.remove('is-open');
+    frameModal.setAttribute('aria-hidden', 'true');
+    frameIframe.src = '';
+    document.body.style.overflow = '';
+  }
+
+  if(frameBackdrop) frameBackdrop.addEventListener('click', closeFrameModal);
+  if(frameCloseBtn) frameCloseBtn.addEventListener('click', closeFrameModal);
+  if(frameCloseDot) frameCloseDot.addEventListener('click', closeFrameModal);
+  window.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && frameModal && frameModal.classList.contains('is-open')){
+      closeFrameModal();
+    }
+  });
+
+  // Attach click listener to case cards
+  document.querySelectorAll('.case').forEach(function(card){
+    card.addEventListener('click', function(e){
+      e.preventDefault();
+      var url = this.getAttribute('data-url') || this.getAttribute('href');
+      var title = this.getAttribute('data-title') || (this.querySelector('.case__title') ? this.querySelector('.case__title').textContent : 'Projeto');
+      openFrameModal(url, title);
+    });
+  });
+
 </script>
+
+<!-- MODAL LIVE PREVIEW FRAME -->
+<div class="frame-modal" id="frameModal" aria-hidden="true">
+  <div class="frame-modal__backdrop" id="frameBackdrop"></div>
+  <div class="frame-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="frameTitle">
+    <div class="frame-modal__bar">
+      <div class="frame-modal__dots">
+        <span class="f-dot f-dot--red" id="frameCloseDot" title="Fechar"></span>
+        <span class="f-dot f-dot--yellow"></span>
+        <span class="f-dot f-dot--green"></span>
+      </div>
+      <div class="frame-modal__address">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span id="frameUrlText">https://...</span>
+      </div>
+      <div class="frame-modal__actions">
+        <a id="frameOpenNewTab" href="#" target="_blank" rel="noopener" class="frame-modal__btn" title="Abrir link original em nova aba">
+          <span>Abrir original</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        </a>
+        <button type="button" class="frame-modal__close" id="frameCloseBtn" aria-label="Fechar prévia">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="frame-modal__body">
+      <div class="frame-modal__loader" id="frameLoader">
+        <div class="frame-modal__spinner"></div>
+        <span>Carregando prévia do site...</span>
+      </div>
+      <iframe id="frameIframe" src="" frameborder="0" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>
