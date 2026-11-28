@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-criatividade: #842BDB;
+    --color-autoridade: #000000;
+    --color-minimalismo: #E8E8F0;
+    --color-inovacao: #6020B4;
+    --color-energia: #3E137E;
+  }
+
+  body {
+    background-color: #000000;
+    color: #E8E8F0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+/* Ambient Liquid Light Blobs */
+.liquid-blob-1 {
+  background: radial-gradient(circle, rgba(132, 43, 219, 0.28) 0%, rgba(96, 32, 180, 0.12) 40%, transparent 70%);
+  filter: blur(60px);
+}
+
+.liquid-blob-2 {
+  background: radial-gradient(circle, rgba(96, 32, 180, 0.22) 0%, rgba(62, 19, 126, 0.08) 50%, transparent 75%);
+  filter: blur(75px);
+}
+
+.liquid-blob-cyan {
+  background: radial-gradient(circle, rgba(132, 43, 219, 0.18) 0%, rgba(35, 7, 82, 0.05) 60%, transparent 80%);
+  filter: blur(80px);
+}
+
+/* True Liquid Glass Specular Card */
+.liquid-glass {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(20, 20, 28, 0.45) 30%, rgba(10, 10, 16, 0.75) 100%);
+  backdrop-filter: blur(28px) saturate(200%);
+  -webkit-backdrop-filter: blur(28px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 0 25px 0 rgba(132, 43, 219, 0.06),
+    0 20px 45px -10px rgba(0, 0, 0, 0.65);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.liquid-glass:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(26, 22, 38, 0.55) 40%, rgba(12, 10, 18, 0.8) 100%);
+  border-color: rgba(132, 43, 219, 0.45);
+  box-shadow: 
+    inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.35),
+    inset 0 0 30px 0 rgba(132, 43, 219, 0.15),
+    0 25px 50px -10px rgba(132, 43, 219, 0.25);
+  transform: translateY(-3px);
+}
+
+/* Liquid Glass Featured (Site Institucional) */
+.liquid-glass-featured {
+  background: linear-gradient(145deg, rgba(132, 43, 219, 0.22) 0%, rgba(96, 32, 180, 0.12) 25%, rgba(14, 10, 25, 0.75) 70%, rgba(8, 7, 14, 0.85) 100%);
+  backdrop-filter: blur(32px) saturate(210%);
+  -webkit-backdrop-filter: blur(32px) saturate(210%);
+  border: 1px solid rgba(132, 43, 219, 0.55);
+  box-shadow: 
+    inset 0 1px 2px 0 rgba(255, 255, 255, 0.45),
+    inset 0 0 35px 0 rgba(132, 43, 219, 0.2),
+    0 0 50px -10px rgba(132, 43, 219, 0.35),
+    0 30px 65px -15px rgba(0, 0, 0, 0.85);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.liquid-glass-featured:hover {
+  border-color: rgba(160, 75, 255, 0.75);
+  box-shadow: 
+    inset 0 1px 2.5px 0 rgba(255, 255, 255, 0.55),
+    inset 0 0 45px 0 rgba(132, 43, 219, 0.3),
+    0 0 60px -5px rgba(132, 43, 219, 0.5),
+    0 35px 70px -15px rgba(0, 0, 0, 0.9);
+  transform: translateY(-5px);
+}
+
+/* Floating Glass Dock / Navbar */
+.liquid-glass-dock {
+  background: rgba(10, 10, 14, 0.65);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.15),
+    0 15px 35px -5px rgba(0, 0, 0, 0.6);
+}
+
+/* Liquid Button Sheen */
+.liquid-button {
+  background: linear-gradient(180deg, #9432f8 0%, #842BDB 45%, #6020B4 100%);
+  box-shadow: 
+    inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -2px 3px 0 rgba(0, 0, 0, 0.25),
+    0 8px 24px -4px rgba(132, 43, 219, 0.45);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.liquid-button:hover {
+  background: linear-gradient(180deg, #a448fc 0%, #9035e5 45%, #6e27cb 100%);
+  box-shadow: 
+    inset 0 1px 2px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -2px 4px 0 rgba(0, 0, 0, 0.3),
+    0 12px 32px -4px rgba(132, 43, 219, 0.65);
+  transform: translateY(-1.5px) scale(1.02);
+}
+
+.liquid-button:active {
+  transform: translateY(0.5px) scale(0.98);
+  box-shadow: 
+    inset 0 1px 1px 0 rgba(0, 0, 0, 0.3),
+    0 4px 12px rgba(132, 43, 219, 0.4);
+}
+
+/* Secondary Liquid Glass Button */
+.liquid-glass-button {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(20, 20, 28, 0.5) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.25),
+    0 4px 15px rgba(0, 0, 0, 0.35);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.liquid-glass-button:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(35, 30, 48, 0.65) 100%);
+  border-color: rgba(132, 43, 219, 0.45);
+  box-shadow: 
+    inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.35),
+    0 6px 20px rgba(132, 43, 219, 0.25);
+  transform: translateY(-1.5px);
+}
+
+/* Glass Pill Badge */
+.liquid-glass-pill {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(20, 16, 30, 0.6) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 
+    inset 0 1px 1px rgba(255, 255, 255, 0.25),
+    0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: #23232D;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6020B4;
+}

@@ -1,0 +1,72 @@
+{
+  "name": "Qadosh Visual Identity Tokens",
+  "version": "1.0.0",
+  "colors": {
+    "primary": {
+      "criatividade": {
+        "hex": "#842BDB",
+        "rgb": "rgb(132, 43, 219)",
+        "role": "Cor primária principal de ação, impacto e destaque"
+      },
+      "autoridade": {
+        "hex": "#000000",
+        "rgb": "rgb(0, 0, 0)",
+        "role": "Base preta absoluta para fundo e estrutura"
+      },
+      "minimalismo": {
+        "hex": "#E8E8F0",
+        "rgb": "rgb(232, 232, 240)",
+        "role": "Texto de alto contraste e superfícies limpas"
+      }
+    },
+    "secondary": {
+      "inovacao": {
+        "hex": "#6020B4",
+        "rgb": "rgb(96, 32, 180)",
+        "role": "Acento intermediário e estados interativos (hover/active)"
+      },
+      "energia": {
+        "hex": "#3E137E",
+        "rgb": "rgb(62, 19, 126)",
+        "role": "Profundidade, elevações e glow/sombras ambientes"
+      }
+    },
+    "shades": {
+      "purple": {
+        "400": "#842BDB",
+        "500": "#6020B4",
+        "600": "#3E137E",
+        "800": "#230752"
+      },
+      "dark": {
+        "950": "#000000",
+        "900": "#141414",
+        "800": "#212121",
+        "700": "#282828",
+        "600": "#2F2F2F"
+      },
+      "light": {
+        "50": "#E8E8F0",
+        "100": "#C0C3CC",
+        "200": "#9395A1",
+        "400": "#636772"
+      }
+    }
+  },
+  "assets": {
+    "logo": {
+      "dark": "/logo.png",
+      "light": "/logo-light-mode.png",
+      "symbol": "/logo-symbol.png",
+      "wordmark": "/logo-wordmark.png"
+    },
+    "favicons": {
+      "ico": "/favicon.ico",
+      "16": "/favicon-16x16.png",
+      "32": "/favicon-32x32.png",
+      "64": "/favicon-64x64.png",
+      "192": "/favicon-192x192.png",
+      "512": "/favicon-512x512.png"
+    }
+  }
+}
