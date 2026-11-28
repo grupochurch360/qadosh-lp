@@ -616,6 +616,70 @@
     .faq{grid-template-columns:1fr}
     .foot__top{grid-template-columns:1fr}
   }
+
+  /* MANIFESTO MOBILE HORIZONTAL SLIDER */
+  @media (max-width:820px){
+    #manifesto{overflow-x:clip;}
+    #manifesto .wrap{padding-inline:0 !important;}
+    #manifesto .head{padding-inline:var(--gutter);}
+    .mf__grid{
+      display:flex !important;
+      grid-template-columns:none !important;
+      overflow-x:auto !important;
+      overflow-y:hidden !important;
+      scroll-snap-type:x mandatory;
+      -webkit-overflow-scrolling:touch;
+      scroll-behavior:smooth;
+      gap:1rem;
+      padding-inline:var(--gutter) !important;
+      padding-block:1.25rem;
+      border-top:1px solid var(--line);
+      border-bottom:1px solid var(--line);
+      scrollbar-width:none;
+      -ms-overflow-style:none;
+      cursor:grab;
+      touch-action:pan-x pan-y;
+    }
+    .mf__grid:active{cursor:grabbing;}
+    .mf__grid::-webkit-scrollbar{display:none;}
+    .mf__cell{
+      flex:0 0 85% !important;
+      min-width:280px !important;
+      max-width:340px !important;
+      scroll-snap-align:center;
+      scroll-snap-stop:always;
+      border:1px solid var(--line-strong) !important;
+      border-radius:20px !important;
+      background:var(--surface-2) !important;
+      padding:2.2rem 1.8rem 2.6rem !important;
+    }
+    .mf__cell:first-child{border-left:1px solid var(--line-strong) !important;}
+    .mf__dots{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:.6rem;
+      margin-top:1.5rem;
+    }
+    .mf__dot{
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:var(--line-strong);
+      transition:all .3s var(--ease);
+      cursor:pointer;
+    }
+    .mf__dot.is-active{
+      width:24px;
+      border-radius:10px;
+      background:var(--purple);
+      box-shadow:0 0 12px var(--purple);
+    }
+  }
+  @media (min-width:821px){
+    .mf__dots{display:none;}
+  }
+
 </style>
 </head>
 <body>
@@ -736,6 +800,12 @@
           <p>Depois transformamos esse entendimento em <span class="fw">design</span>: decisões com propósito, autoridade e conversão.</p>
         </div>
       </div>
+      <div class="mf__dots" id="mfDots" aria-hidden="true">
+        <span class="mf__dot is-active" data-idx="0"></span>
+        <span class="mf__dot" data-idx="1"></span>
+        <span class="mf__dot" data-idx="2"></span>
+      </div>
+    </div>
     </div>
   </section>
 
@@ -1353,6 +1423,79 @@
     loop();
   })();
 })();
+
+  // Manifesto Mobile Horizontal Slider & Drag
+  var mfGrid = document.getElementById('mfGrid');
+  var mfDots = document.querySelectorAll('#mfDots .mf__dot');
+  if(mfGrid && mfDots.length){
+    var cells = mfGrid.querySelectorAll('.mf__cell');
+    
+    // Update active dot on scroll
+    function updateActiveDot(){
+      var gridLeft = mfGrid.getBoundingClientRect().left;
+      var gridCenter = gridLeft + mfGrid.offsetWidth / 2;
+      var closestIdx = 0;
+      var closestDist = Infinity;
+
+      cells.forEach(function(cell, idx){
+        var r = cell.getBoundingClientRect();
+        var cellCenter = r.left + r.width / 2;
+        var dist = Math.abs(cellCenter - gridCenter);
+        if(dist < closestDist){
+          closestDist = dist;
+          closestIdx = idx;
+        }
+      });
+
+      mfDots.forEach(function(dot, idx){
+        dot.classList.toggle('is-active', idx === closestIdx);
+      });
+      cells.forEach(function(cell, idx){
+        cell.classList.toggle('is-hot', idx === closestIdx);
+      });
+    }
+
+    mfGrid.addEventListener('scroll', updateActiveDot, {passive:true});
+
+    // Dot click to scroll
+    mfDots.forEach(function(dot, idx){
+      dot.addEventListener('click', function(){
+        if(cells[idx]){
+          cells[idx].scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+        }
+      });
+    });
+
+    // Desktop/Touch Drag Support
+    var isDown = false;
+    var startX, scrollLeft;
+    mfGrid.addEventListener('mousedown', function(e){
+      isDown = true;
+      startX = e.pageX - mfGrid.offsetLeft;
+      scrollLeft = mfGrid.scrollLeft;
+      mfGrid.style.scrollBehavior = 'auto';
+    });
+    window.addEventListener('mouseup', function(){
+      if(isDown){
+        isDown = false;
+        mfGrid.style.scrollBehavior = 'smooth';
+      }
+    });
+    mfGrid.addEventListener('mouseleave', function(){
+      if(isDown){
+        isDown = false;
+        mfGrid.style.scrollBehavior = 'smooth';
+      }
+    });
+    mfGrid.addEventListener('mousemove', function(e){
+      if(!isDown) return;
+      e.preventDefault();
+      var x = e.pageX - mfGrid.offsetLeft;
+      var walk = (x - startX) * 1.5;
+      mfGrid.scrollLeft = scrollLeft - walk;
+    });
+  }
+
 </script>
 </body>
 </html>
