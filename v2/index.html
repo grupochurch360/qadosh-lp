@@ -381,6 +381,164 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .pcard--hot{transform:none}
 }
 
+
+/* ---------- LIGHT SHEET: PROJETOS (RESULTADOS REAIS) ---------- */
+.sheet{
+  position:relative;
+  background:#F5F7FB;
+  color:#0A0B10;
+  overflow-x:clip;
+}
+.sheet .section{
+  padding-block:clamp(5rem,10vh,8rem);
+}
+.sheet .head--split{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:2rem;
+  flex-wrap:wrap;
+}
+.sheet .tag{
+  display:inline-flex;
+  align-items:center;
+  gap:.7rem;
+  font-size:.74rem;
+  font-weight:600;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:#842BDB;
+}
+.sheet .tag b{
+  font-weight:600;
+  color:#842BDB;
+  font-size:.68rem;
+  letter-spacing:.08em;
+  padding:.28rem .55rem;
+  border-radius:6px;
+  background:rgba(132,43,219,.09);
+  border:1px solid rgba(132,43,219,.3);
+  box-shadow:none;
+}
+.sheet h2{
+  color:#0A0B10;
+  font-size:clamp(2rem,4.8vw,3.6rem);
+  line-height:1.08;
+  letter-spacing:-.035em;
+  margin-top:1.5rem;
+  max-width:14ch;
+}
+.sheet .accent{
+  background:linear-gradient(180deg,#A855F7 0%,#842BDB 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.sheet .lead{
+  color:#585A66;
+  font-size:clamp(1rem,1.5vw,1.25rem);
+  line-height:1.6;
+  max-width:44ch;
+}
+.cases__grid{
+  margin-top:clamp(3rem,6vw,4.5rem);
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;
+}
+.case{
+  display:flex;
+  flex-direction:column;
+  background:#FFFFFF;
+  border-radius:24px;
+  padding:.75rem;
+  box-shadow:0 0 0 1px rgba(10,12,20,.05),0 18px 45px -20px rgba(10,20,60,.16);
+  transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s;
+  text-decoration:none;
+  color:#0A0B10;
+  overflow:hidden;
+}
+.case:hover{
+  transform:translateY(-6px);
+  box-shadow:0 0 0 1px rgba(132,43,219,.35),0 28px 60px -20px rgba(132,43,219,.28);
+}
+.case__thumb{
+  position:relative;
+  border-radius:16px;
+  overflow:hidden;
+  aspect-ratio:16/11;
+  background:#E6E9F0;
+}
+.case__thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .8s cubic-bezier(.16,1,.3,1);
+  display:block;
+}
+.case:hover .case__thumb img{
+  transform:scale(1.04);
+}
+.case__body{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:1rem;
+  padding:1.15rem .85rem .75rem;
+}
+.case__tags{
+  display:inline-flex;
+  font-size:.68rem;
+  font-weight:600;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#842BDB;
+  padding:.3rem .65rem;
+  border-radius:100px;
+  background:rgba(132,43,219,.08);
+}
+.case__title{
+  font-size:1.12rem;
+  font-weight:600;
+  letter-spacing:-.02em;
+  line-height:1.3;
+  margin-top:.55rem;
+  color:#0A0B10;
+}
+.case__go{
+  flex:none;
+  width:2.5rem;
+  height:2.5rem;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#0A0B10;
+  color:#fff;
+  transition:background .35s,transform .4s cubic-bezier(.16,1,.3,1);
+}
+.case__go svg{
+  width:14px;
+  height:14px;
+  transition:transform .35s cubic-bezier(.16,1,.3,1);
+}
+.case:hover .case__go{
+  background:#842BDB;
+  box-shadow:0 0 16px rgba(132,43,219,.7);
+  transform:rotate(45deg);
+}
+.cases__more{
+  display:flex;
+  justify-content:center;
+  margin-top:clamp(2.5rem,5vw,3.5rem);
+}
+@media (max-width:960px){
+  .cases__grid{grid-template-columns:repeat(2,1fr)}
+  .sheet .head--split{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:640px){
+  .cases__grid{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body>
@@ -411,6 +569,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <div class="nav__in">
     <a href="#top" class="nav__logo" aria-label="Qadosh Agência"><img src="/logo.png" alt="Qadosh Agência" /></a>
     <div class="nav__right">
+      <a href="#projetos" style="font-size:.78rem;letter-spacing:.08em;font-weight:600;color:var(--ink-2);text-transform:uppercase">Projetos</a>
       <a href="#planos" style="font-size:.78rem;letter-spacing:.08em;font-weight:600;color:var(--purple-2);text-transform:uppercase">Planos & Preços</a>
       <a href="#planos" class="btn btn--primary btn--sm">Ver planos</a>
     </div>
@@ -526,6 +685,127 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <div class="kinetic" aria-hidden="true"><div class="kinetic__track" data-kinetic>Velocidade e qualidade · Páginas prontas em até 48 horas · Qadosh Agência ·</div></div>
 
 <!-- COMPARATIVO -->
+
+
+<!-- LIGHT SHEET: PROJETOS (RESULTADOS REAIS) -->
+<div class="sheet">
+  <section class="section" id="projetos">
+    <div class="wrap">
+      <div class="head--split rv">
+        <div>
+          <span class="tag"><b>04</b>Projetos</span>
+          <h2 class="h-xl">Resultados reais.<br><span class="fw accent">Padrão comprovado.</span></h2>
+        </div>
+        <p class="lead">Uma amostra do nível de entrega que a sua agência passa a ter à disposição para apresentar aos clientes.</p>
+      </div>
+
+      <div class="cases__grid rv">
+        <!-- 1. Thiago Finch -->
+        <article class="case">
+          <div class="case__thumb">
+            <img src="/assets/cases/thiago-finch.png" alt="Thiago Finch | Desafio 100K" loading="lazy">
+          </div>
+          <div class="case__body">
+            <div>
+              <span class="case__tags">Landing Page</span>
+              <h3 class="case__title">Thiago Finch | Desafio 100K</h3>
+            </div>
+            <span class="case__go" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </span>
+          </div>
+        </article>
+
+        <!-- 2. MeuBanko -->
+        <article class="case">
+          <div class="case__thumb">
+            <img src="/assets/cases/meubanko.png" alt="MeuBanko" loading="lazy">
+          </div>
+          <div class="case__body">
+            <div>
+              <span class="case__tags">Landing Page</span>
+              <h3 class="case__title">MeuBanko</h3>
+            </div>
+            <span class="case__go" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </span>
+          </div>
+        </article>
+
+        <!-- 3. SilenPay -->
+        <article class="case">
+          <div class="case__thumb">
+            <img src="/assets/cases/silenpay.png" alt="SilenPay" loading="lazy">
+          </div>
+          <div class="case__body">
+            <div>
+              <span class="case__tags">Landing Page</span>
+              <h3 class="case__title">SilenPay</h3>
+            </div>
+            <span class="case__go" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </span>
+          </div>
+        </article>
+
+        <!-- 4. Rafael Marks -->
+        <article class="case">
+          <div class="case__thumb">
+            <img src="/assets/cases/rafael-marks.png" alt="Rafael Marks | Hackers do Marketing" loading="lazy">
+          </div>
+          <div class="case__body">
+            <div>
+              <span class="case__tags">Criativos para Tráfego</span>
+              <h3 class="case__title">Rafael Marks | Hackers do Marketing</h3>
+            </div>
+            <span class="case__go" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </span>
+          </div>
+        </article>
+
+        <!-- 5. ShieldTech -->
+        <article class="case">
+          <div class="case__thumb">
+            <img src="/assets/cases/shieldtech.png" alt="ShieldTech" loading="lazy">
+          </div>
+          <div class="case__body">
+            <div>
+              <span class="case__tags">Landing Page</span>
+              <h3 class="case__title">ShieldTech</h3>
+            </div>
+            <span class="case__go" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </span>
+          </div>
+        </article>
+
+        <!-- 6. Larissa Colares -->
+        <article class="case">
+          <div class="case__thumb">
+            <img src="/assets/cases/larissa-colares.png" alt="Larissa Colares | Desafio 100k" loading="lazy">
+          </div>
+          <div class="case__body">
+            <div>
+              <span class="case__tags">Landing Page</span>
+              <h3 class="case__title">Larissa Colares | Desafio 100k</h3>
+            </div>
+            <span class="case__go" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </span>
+          </div>
+        </article>
+      </div>
+
+      <div class="cases__more rv">
+        <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Gostaria%20de%20conhecer%20mais%20projetos%20e%20cases%20da%20Qadosh." target="_blank" rel="noopener" class="btn btn--pill">
+          <span class="btn__txt">Ver todos os projetos</span>
+          <span class="btn__ic"><svg><use href="#i-arrow"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
 
 <!-- BLOCO DE PLANOS E PREÇOS (COPY DA PÁGINA PRINCIPAL NO ESTILO V2) -->
 <section class="section" id="planos" style="padding-top:clamp(3rem,6vw,5rem)">
