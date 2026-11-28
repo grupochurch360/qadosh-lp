@@ -1,8 +1,51 @@
 [
-  { "name": "Thiago Finch | Desafio 100K", "service": "Landing Page", "slug": "thiago-finch", "cover": "/assets/cases/thiago-finch.png" },
-  { "name": "MeuBanko", "service": "Landing Page", "slug": "meubanko", "cover": "/assets/cases/meubanko.png" },
-  { "name": "SilenPay", "service": "Landing Page", "slug": "silenpay", "cover": "/assets/cases/silenpay.png" },
-  { "name": "Rafael Marks | Hackers do Marketing", "service": "Criativos para Tráfego", "slug": "rafael-marks", "cover": "/assets/cases/rafael-marks.png" },
-  { "name": "ShieldTech", "service": "Landing Page", "slug": "shieldtech", "cover": "/assets/cases/shieldtech.png" },
-  { "name": "Larissa Colares | Desafio 100k", "service": "Landing Page", "slug": "larissa-colares", "cover": "/assets/cases/larissa-colares.png" }
+  {
+    "name": "Imersão Escola de Fogo",
+    "service": "Landing Page",
+    "slug": "imersao-escoladefogo",
+    "url": "https://imersao.escoladefogo.net/",
+    "cover": "/assets/cases/imersao-escoladefogo.png"
+  },
+  {
+    "name": "Belezafy",
+    "service": "SaaS & Gestão",
+    "slug": "belezafy",
+    "url": "https://belezafy.com.br/",
+    "cover": "/assets/cases/belezafy.png"
+  },
+  {
+    "name": "Church 360 Kids",
+    "service": "Aplicativo & Sistema",
+    "slug": "church360",
+    "url": "https://appchurch360.online/",
+    "cover": "/assets/cases/church360.png"
+  },
+  {
+    "name": "Teo Consultoria",
+    "service": "Site Institucional",
+    "slug": "teo-consultoria",
+    "url": "https://www.teoconsultoria.com.br/",
+    "cover": "/assets/cases/teo-consultoria.png"
+  },
+  {
+    "name": "MyLinks",
+    "service": "Landing Page",
+    "slug": "mylinks",
+    "url": "https://lp.mylinks.my/",
+    "cover": "/assets/cases/mylinks.png"
+  },
+  {
+    "name": "Stillo Papelaria",
+    "service": "E-commerce",
+    "slug": "stillo-papelaria",
+    "url": "https://stillopapelaria.com.br/",
+    "cover": "/assets/cases/stillo-papelaria.png"
+  },
+  {
+    "name": "Escola de Fogo",
+    "service": "Plataforma & Site",
+    "slug": "escoladefogo",
+    "url": "https://escoladefogo.com/",
+    "cover": "/assets/cases/escoladefogo.png"
+  }
 ]
