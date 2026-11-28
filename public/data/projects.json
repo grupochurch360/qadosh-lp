@@ -1,0 +1,8 @@
+[
+  { "name": "Thiago Finch | Desafio 100K", "service": "Landing Page", "slug": "thiago-finch", "cover": "/assets/cases/thiago-finch.png" },
+  { "name": "MeuBanko", "service": "Landing Page", "slug": "meubanko", "cover": "/assets/cases/meubanko.png" },
+  { "name": "SilenPay", "service": "Landing Page", "slug": "silenpay", "cover": "/assets/cases/silenpay.png" },
+  { "name": "Rafael Marks | Hackers do Marketing", "service": "Criativos para Tráfego", "slug": "rafael-marks", "cover": "/assets/cases/rafael-marks.png" },
+  { "name": "ShieldTech", "service": "Landing Page", "slug": "shieldtech", "cover": "/assets/cases/shieldtech.png" },
+  { "name": "Larissa Colares | Desafio 100k", "service": "Landing Page", "slug": "larissa-colares", "cover": "/assets/cases/larissa-colares.png" }
+]
