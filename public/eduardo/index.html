@@ -214,11 +214,11 @@ img{display:block;max-width:100%}
 }
 .sheet-dobra{
   position: absolute;
-  top: -46px;
+  top: -68px;
   left: 0;
   right: 0;
   width: 100%;
-  height: 48px;
+  height: 70px;
   pointer-events: none;
   overflow: visible;
   z-index: 2;
@@ -227,15 +227,7 @@ img{display:block;max-width:100%}
   width: 100%;
   height: 100%;
   display: block;
-  filter: drop-shadow(0 -16px 28px rgba(0, 0, 0, 0.7));
-}
-.sheet-dobra__crease{
-  position: absolute;
-  top: 46px;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(10,12,20,.08), transparent);
+  filter: drop-shadow(0 -12px 20px rgba(0, 0, 0, 0.45));
 }
 .sheet-clara__inner{
   position: relative;
@@ -333,11 +325,9 @@ img{display:block;max-width:100%}
   <!-- TRANSIÇÃO / DIVISOR DE DOBRA CLARA -->
   <div class="sheet-clara">
     <div class="sheet-dobra" aria-hidden="true">
-      <svg viewBox="0 0 1440 64" preserveAspectRatio="none">
-        <path d="M0,64 C480,14 960,14 1440,64 L1440,64 L0,64 Z" fill="#F4F5F9" />
-        <path d="M0,64 C480,14 960,14 1440,64" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" fill="none" />
+      <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+        <path d="M0,70 C420,10 1020,10 1440,70 L1440,100 L0,100 Z" fill="#F4F5F9" />
       </svg>
-      <div class="sheet-dobra__crease"></div>
     </div>
 
     <div class="sheet-clara__inner">
