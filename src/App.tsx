@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 
 // Configure seu número do WhatsApp aqui (DDI + DDD + Número)
-const WHATSAPP_NUMBER = "5511970121919";
+const WHATSAPP_NUMBER = "5511988909682";
 
 const createWhatsAppLink = (message: string) => {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
